@@ -471,10 +471,11 @@ img {
   place-items: center;
 }
 .project-screenshot {
-  width: auto;
-  max-width: 100%;
+  /* A definite width lets the width/height attributes reserve the image's
+     height before it loads, so lazy screenshots never shift the page. */
+  --shot-max-height: 440px;
+  width: min(100%, var(--shot-max-height) * var(--shot-ratio, 1));
   height: auto;
-  max-height: 440px;
   border-radius: var(--radius);
   box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--ink) 55%, transparent);
   transition: transform var(--duration);
@@ -877,7 +878,7 @@ dialog::backdrop {
     padding: 40px;
   }
   .project-screenshot {
-    max-height: 380px;
+    --shot-max-height: 380px;
   }
   .about {
     grid-template-columns: minmax(0, 1fr);

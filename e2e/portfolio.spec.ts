@@ -134,3 +134,16 @@ test("reduced motion disables smooth scrolling", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
 });
+
+test("project screenshots reserve their height before they load", async ({
+  page,
+}) => {
+  // A lazy screenshot that grows on load shifts everything below it, which
+  // sends in-page navigation to the wrong place.
+  const heights = await page
+    .locator(".project-screenshot")
+    .evaluateAll((images) =>
+      images.map((image) => image.getBoundingClientRect().height),
+    );
+  expect(heights.filter((height) => height === 0)).toEqual([]);
+});
