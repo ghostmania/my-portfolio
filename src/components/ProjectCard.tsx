@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useLanguage } from "../i18n/context";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../data/projects";
@@ -53,6 +53,7 @@ export function ProjectCard({
           alt={t(lead.alt)}
           width={lead.width}
           height={lead.height}
+          style={{ "--shot-ratio": lead.width / lead.height } as CSSProperties}
           loading="lazy"
           decoding="async"
         />
