@@ -20,7 +20,7 @@ test("all sections, fonts and assets load without errors or horizontal overflow"
   ).toBe(true);
   await expect(page.locator("main section[id]")).toHaveCount(5);
   const screenshots = page.locator(".project-screenshot");
-  await expect(screenshots).toHaveCount(5);
+  await expect(screenshots).toHaveCount(8);
   for (const screenshot of await screenshots.all()) {
     await screenshot.scrollIntoViewIfNeeded();
     await expect

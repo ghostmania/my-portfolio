@@ -37,10 +37,10 @@ export const projects: readonly Project[] = [
     headline:
       "A wedding-planning platform taken from first concept to 500+ daily users",
     summary:
-      "Seven years of full-stack development connecting couples with wedding professionals, from the first sketch to a product used every day.",
+      "Seven years as the primary engineer of a wedding marketplace that connects couples with 15,000+ service providers, from the first sketch to a product used every day.",
     intro:
-      "A B2C wedding-planning platform for the German-speaking market. I led development from the initial concept through production and long-term feature delivery.",
-    tags: ["Angular", "Node.js", "Firebase", "Firestore", "Stripe", "BigQuery"],
+      "A B2C wedding marketplace for the German-speaking market. As its primary engineer for seven years, I took it from concept to production and long-term growth, working directly with the founder.",
+    tags: ["Angular", "TypeScript", "RxJS", "Firebase", "Node.js", "Stripe"],
     sections: [
       {
         title: "The challenge",
@@ -48,29 +48,29 @@ export const projects: readonly Project[] = [
       },
       {
         title: "My role",
-        body: "Full-stack Developer, August 2019–August 2026. I led end-to-end development across the Angular frontend, Node.js services, Firebase data layer, payment integrations and deployment process.",
+        body: "Lead Full-stack Engineer, August 2019–August 2026. I owned frontend architecture, backend integrations, payments, CI/CD and production support, and worked directly with the founder to turn business requirements into technical solutions.",
       },
       {
         title: "Solution & architecture",
-        body: "I built a component-based Angular frontend with more than 50 reusable UI components. Firebase Authentication and Firestore supported authentication and application data, while Node.js powered the core booking flow and third-party payment integrations.",
+        body: "I designed the Angular architecture and a library of more than 50 reusable components that kept a seven-year codebase maintainable as the feature set grew. Firebase Authentication, Firestore and Cloud Functions on Node.js handle sign-in, data and server logic.",
       },
       {
-        title: "Key features",
-        body: "My work covered the core booking flow, authentication, data management and reusable interfaces. The platform also brings together vendor search, vendor profiles, galleries and wedding-planning tools.",
+        title: "Bookings & payments",
+        body: "I built the booking and payments flow on Stripe, including payment intents, webhooks and refunds, with Node.js Cloud Functions. The platform also brings together vendor search, vendor profiles, galleries and wedding-planning tools.",
       },
       {
         title: "Performance & delivery",
-        body: "I refactored data-loading patterns and introduced lazy loading, reducing initial page load from 4.0 seconds to 1.5 seconds. I also established a bug-fixing and CI/CD process that supported weekly deployments.",
+        body: "I cut initial page load from 4.0 seconds to 1.5 seconds by restructuring the Firestore data model, paginating queries and lazy-loading feature modules. I also built and maintained CI/CD pipelines with GitHub Actions, automated Jest tests and Firebase Hosting deployments.",
       },
       {
         title: "Results",
-        body: "The platform reached 500+ daily active users. The booking feature processed over 500 transactions, and the shared component architecture reduced development time for new features by 30%.",
+        body: "The platform supports 500+ daily active users and 15,000+ service providers, with over €100K in booking value.",
       },
     ],
     results: [
       { value: "500+", label: "Daily active users" },
-      { value: "4.0s → 1.5s", label: "Initial load time" },
-      { value: "50+", label: "Reusable UI components" },
+      { value: "15,000+", label: "Service providers" },
+      { value: "€100K+", label: "Booking value" },
     ],
     screenshots: [
       {
@@ -100,41 +100,131 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    id: "fitness-platform",
+    category: "Health & fitness SaaS",
+    headline:
+      "A nutrition and training MVP launched in six months and grown to 10K+ users",
+    summary:
+      "End-to-end development of a fitness product that generates personalised meal plans and workouts, with subscriptions and payments in several currencies.",
+    intro:
+      "A pair of consumer fitness products for personalised nutrition and training. I led development from architecture to production launch and kept growing the product after release.",
+    tags: ["Node.js", "PostgreSQL", "Stripe", "PayPal", "Braintree"],
+    sections: [
+      {
+        title: "My role",
+        body: "Senior Full-stack Developer, August 2019–May 2020. I led end-to-end development of the MVP, from backend architecture to production launch in six months.",
+      },
+      {
+        title: "Solution & architecture",
+        body: "I designed the backend on Node.js and PostgreSQL to support personalised nutrition and training plans, and built an algorithm that generates meal plans and training sets from body measurements, dietary preferences and allergies.",
+      },
+      {
+        title: "Key features",
+        body: "A recipe builder that calculates calories, macros and micronutrients and suggests ingredient substitutions; auto-generated grocery lists from weekly meal plans; a drag-and-drop scheduler for meals and workouts; and training sessions with video animations, audio guidance and progress tracking.",
+      },
+      {
+        title: "Payments",
+        body: "I integrated Stripe, PayPal and Braintree with multi-currency subscriptions, coupons and tax rules based on the card's country, plus an admin panel for course management and online course purchases with trainer selection.",
+      },
+      {
+        title: "Results",
+        body: "The product reached 10K+ active users. UX improvements increased average session duration by 30%, and a gamification system with badges, streaks and leaderboards raised retention by 25%.",
+      },
+    ],
+    results: [
+      { value: "10K+", label: "Active users" },
+      { value: "6 months", label: "From architecture to launch" },
+      { value: "+25%", label: "User retention" },
+    ],
+    screenshots: [
+      {
+        path: "projects/fitness-platform/meal-planner.png",
+        alt: "Diet-planner homepage with a daily meal plan, macro breakdown and calorie sliders",
+        width: 1440,
+        height: 900,
+      },
+      {
+        path: "projects/fitness-platform/macro-landing.png",
+        alt: "Fitness app landing page offering macro targets, meal plans and workout plans",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    id: "restaurant-costs",
+    category: "B2B SaaS",
+    headline: "Invoice automation that cut restaurant food costs by up to 5%",
+    summary:
+      "Full-stack work on a cloud platform for restaurants: invoice OCR, real-time cost dashboards, inventory, supplier ordering and accounting integrations.",
+    intro:
+      "A cloud-based invoice management, food-cost tracking and purchase-order platform for restaurants, cafés and bars. I worked across the Angular frontend and the Node.js backend.",
+    tags: ["Angular", "TypeScript", "Node.js", "Express", "Firestore", "D3.js"],
+    sections: [
+      {
+        title: "My role",
+        body: "Full-stack Developer, June–December 2017. I built AI-assisted invoice automation with an Angular and TypeScript frontend and a Node.js and Express backend on Firebase Firestore.",
+      },
+      {
+        title: "Invoice automation",
+        body: "I built an OCR engine that turns invoice photos and emails into structured data, with line-item extraction and supplier cataloguing, and a price-change detection engine that compares invoices against contracts and history and sends instant alerts.",
+      },
+      {
+        title: "Dashboards & inventory",
+        body: "I created real-time cost-of-goods dashboards with D3.js charts for supplier trends, price alerts and waste analysis, a mobile-first inventory module for stock takes and variance tracking, and a recipe and menu cost calculator across multiple outlets.",
+      },
+      {
+        title: "Ordering & integrations",
+        body: "I designed supplier ordering with approval workflows, WhatsApp and email integration and purchase orders generated from parsed invoices, and integrated Xero, QuickBooks, Lightspeed and Square for financial sync and sales data import.",
+      },
+      {
+        title: "Results",
+        body: "The dashboards helped restaurants cut food costs by up to 5%, and the inventory module reduced shrinkage by 25%.",
+      },
+    ],
+    results: [
+      { value: "Up to 5%", label: "Lower food costs" },
+      { value: "−25%", label: "Inventory shrinkage" },
+      { value: "4", label: "Accounting and POS integrations" },
+    ],
+    screenshots: [
+      {
+        path: "projects/restaurant-costs/food-cost-home.png",
+        alt: "Restaurant cost-management homepage with a parsed invoice and live ingredient price changes",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
     id: "construction-marketplace",
     category: "B2B marketplace",
     headline:
       "A construction-supplies marketplace launched on a shared component library",
     summary:
-      "React frontend work for a marketplace selling construction materials: core launch features, shared UI components and a clearer approach to application state.",
+      "React frontend work for a marketplace selling construction materials: features for the public launch, dynamic forms, product pages and a shared component library.",
     intro:
-      "A public-facing marketplace for purchasing construction materials. I worked on the React frontend, contributing core features for the initial launch.",
-    tags: ["React", "REST APIs", "Laravel", "PostgreSQL", "Docker"],
+      "A public-facing marketplace for purchasing construction materials. I worked on the React frontend, shipping features for the public launch.",
+    tags: ["React", "Ionic", "Laravel", "PostgreSQL", "Docker"],
     sections: [
       {
         title: "The challenge",
-        body: "Deliver a consistent marketplace interface while keeping shared state and UI behavior manageable across product teams.",
+        body: "Deliver a consistent marketplace interface for the public launch, with forms and product pages that could be reused across the catalogue.",
       },
       {
         title: "My role",
-        body: "React Frontend Developer, January 2018–August 2019. I developed and shipped more than 10 core features using React and REST APIs.",
+        body: "React Developer, February–August 2019. I shipped more than 20 features for the marketplace's public launch, including dynamic forms and product pages.",
       },
       {
         title: "Implementation",
-        body: "I centralized state-management logic in shared services to simplify data flow. I also led the creation of a shared component library that was adopted by two project teams.",
-      },
-      {
-        title: "Results",
-        body: "The frontend work contributed to the initial marketplace launch. Centralizing state logic reduced bugs related to state inconsistency by 50%, while the component library standardized the UI across teams.",
+        body: "I built a shared component library, so that forms, product pages and other screens were assembled from the same building blocks.",
       },
       {
         title: "Project stack",
-        body: "React on the frontend, with Laravel, PostgreSQL and Docker in the broader project stack. My role focused on frontend delivery, state management and reusable components.",
+        body: "React and Ionic on the frontend, with Laravel, PostgreSQL and Docker in the broader project stack. My role focused on frontend delivery and reusable components.",
       },
     ],
-    results: [
-      { value: "10+", label: "Core features shipped" },
-      { value: "−50%", label: "State-related bugs" },
-    ],
+    results: [{ value: "20+", label: "Features shipped for launch" }],
     screenshots: [
       {
         path: "projects/construction-marketplace/marketplace-home.png",
@@ -148,31 +238,31 @@ export const projects: readonly Project[] = [
     id: "social-app",
     category: "Mobile social app",
     headline:
-      "A mobile-first social app with navigation that earned a 4.5-star rating",
+      "Booking and session modules for a cross-platform app rated 4.5 stars",
     summary:
-      "React and Ionic interfaces for a social streaming app, with reusable components and steady improvements to navigation and stability.",
+      "React and Ionic work on a cross-platform social streaming app: booking and session modules, and fixes for critical stability bugs.",
     intro:
-      "A social application with a mobile-first experience. My work focused on React and Ionic UI development, application architecture and maintaining reliable everyday interactions.",
+      "A cross-platform social application built with Ionic. My work focused on new booking and session modules and on keeping the app stable.",
     tags: ["React", "Ionic", "Laravel", "PostgreSQL", "Docker"],
     sections: [
       {
         title: "My role",
-        body: "I built mobile-oriented interfaces using React and Ionic, designed application architecture and developed reusable UI components.",
+        body: "React Developer, August 2018–February 2019. I built booking and session modules for the cross-platform Ionic app.",
       },
       {
-        title: "The work",
-        body: "I improved the user experience and navigation, addressed application stability, and maintained existing functionality as the product evolved.",
+        title: "Stability",
+        body: "I tracked down and fixed critical stability bugs, so that existing features kept working as the product evolved.",
       },
       {
         title: "Results",
-        body: "The app earned a 4.5-star app-store rating for its intuitive navigation. My contribution focused on making the interface easier to use and keeping existing functionality stable.",
+        body: "The app holds a 4.5-star rating in the App Store.",
       },
       {
         title: "Project stack",
-        body: "React and Ionic for the mobile UI, with Laravel, PostgreSQL and Docker listed in the broader project stack.",
+        body: "React and Ionic for the mobile UI, with Laravel, PostgreSQL and Docker in the broader project stack.",
       },
     ],
-    results: [{ value: "4.5★", label: "App-store rating" }],
+    results: [{ value: "4.5★", label: "App Store rating" }],
     screenshots: [
       {
         path: "projects/social-app/interactive-stream.png",
@@ -189,29 +279,73 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    id: "team-workspace",
+    category: "B2B productivity app",
+    headline:
+      "A real-time team workspace delivered for web, desktop and mobile",
+    summary:
+      "A full MVP of a project-management tool for busy teams, with one Angular codebase running in the browser and as an Electron desktop app.",
+    intro:
+      "A B2B project-management application, similar to Trello, for organising teams in intensive workplaces. I built the full MVP across frontend, desktop and backend.",
+    tags: ["Angular", "Electron", "Node.js", "Express", "Firestore", "SQL"],
+    sections: [
+      {
+        title: "My role",
+        body: "Full-stack Developer, January–July 2018. I delivered the full MVP with real-time collaboration features.",
+      },
+      {
+        title: "Frontend & desktop",
+        body: "I built a responsive Angular frontend with Bootstrap and Tailwind, optimised delivery with Webpack, and packaged the app with Electron for a native desktop experience.",
+      },
+      {
+        title: "Backend",
+        body: "I implemented the backend with Node.js, Express, Firebase Firestore and SQL, deployed to Firebase.",
+      },
+      {
+        title: "Key features",
+        body: "Projects and task boards, quick tasks, statuses and filters, team roles and access management, comments and attachments, and a dashboard tracking overdue, pending and completed work.",
+      },
+    ],
+    results: [{ value: "3", label: "Platforms: web, desktop, mobile" }],
+    screenshots: [
+      {
+        path: "projects/team-workspace/workspace-overview.png",
+        alt: "Project-management interface with a task dashboard, team profile and task filters",
+        width: 1440,
+        height: 810,
+      },
+      {
+        path: "projects/team-workspace/task-board.png",
+        alt: "Task lists, sign-in screen and task creation controls of a team workspace",
+        width: 1440,
+        height: 810,
+      },
+    ],
+  },
+  {
     id: "plant-catalogue",
     category: "Community app",
-    headline: "A legacy plant-discovery app modernised and made 40% faster",
+    headline: "A legacy plant-discovery app migrated to modern Angular",
     summary:
-      "Frontend modernization for a community plant-discovery application, with faster loading through code splitting and improved image delivery.",
+      "Frontend modernization for a community plant-discovery application: a migration from AngularJS to Angular 2+, with code splitting and optimized images.",
     intro:
       "A MEAN-stack application for discovering plants and sharing local information. I worked on modernizing the frontend and improving loading performance.",
     tags: ["AngularJS", "Angular", "MongoDB", "Express", "Node.js"],
     sections: [
       {
         title: "My role",
-        body: "MEAN Stack Developer, January–May 2017. I led work to modernize the legacy AngularJS application and improve its performance.",
+        body: "MEAN Stack Developer, January–May 2017. I modernized the legacy AngularJS application.",
       },
       {
         title: "Modernization",
-        body: "I led the migration from the legacy AngularJS frontend to Angular, updating the codebase and enabling a modern CI/CD workflow.",
+        body: "I migrated the legacy AngularJS frontend to Angular 2+ and updated the codebase along the way.",
       },
       {
         title: "Performance",
-        body: "I introduced code splitting and optimized the image-delivery pipeline. These changes improved load speed by 40%.",
+        body: "I introduced code splitting and optimized images, so the application loads faster.",
       },
     ],
-    results: [{ value: "40%", label: "Faster loading" }],
+    results: [],
     screenshots: [
       {
         path: "projects/plant-catalogue/plant-catalog.png",
@@ -224,15 +358,20 @@ export const projects: readonly Project[] = [
   {
     id: "home-care",
     category: "Healthcare",
-    headline: "Clearer digital experiences for a home-care service",
+    headline: "Smoother registration and booking for a home-care service",
     summary:
-      "Healthcare application work focused on clear digital experiences.",
-    intro: "Development work in the healthcare application space.",
-    tags: ["Healthcare", "Web application"],
+      "A short Angular contract fixing registration and booking bugs and improving forms on a home-care platform.",
+    intro:
+      "A web platform for booking home-care services. I joined on a short contract to fix issues in the Angular frontend.",
+    tags: ["Angular", "TypeScript", "RxJS", "Java"],
     sections: [
       {
-        title: "Project context",
-        body: "Angular-related development for a healthcare application. A detailed case study will follow once the public scope and individual contribution are confirmed.",
+        title: "My role",
+        body: "Angular Developer (contract), January–March 2023.",
+      },
+      {
+        title: "The work",
+        body: "I fixed registration and booking bugs, improved form behavior and resolved UI issues.",
       },
     ],
     results: [],

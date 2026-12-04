@@ -31,7 +31,7 @@ export const profile: Profile = {
   timezone: "UTC+4",
   availability: "Available for remote work",
   email: "ghostmania2@gmail.com",
-  linkedin: "https://www.linkedin.com/in/igor-borisenko-71bb50367",
+  linkedin: "https://www.linkedin.com/in/igor-borisenko-dev/",
   github: "https://github.com/ghostmania",
   telegram: "https://t.me/ghostmania2",
   resume: "resume.pdf",
@@ -44,7 +44,7 @@ export const profile: Profile = {
 };
 
 export const metrics = [
-  { value: "8", label: "Years of experience" },
+  { value: "9", label: "Years of experience" },
   { value: "15", label: "Projects delivered" },
   { value: "500", label: "Daily users on a wedding platform" },
 ] as const;
