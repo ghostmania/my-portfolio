@@ -1,17 +1,18 @@
-import { Blocks, Gauge, Rocket, Webhook, type LucideIcon } from "lucide-react";
+import { Blocks, Gauge, Webhook, type LucideIcon } from "lucide-react";
 import {
   siAngular,
   siFirebase,
+  siDocker,
   siGithubactions,
-  siGoogle,
-  siHtml5,
-  siHubspot,
   siJest,
   siNodedotjs,
+  siPaypal,
   siPostgresql,
   siReact,
+  siSass,
   siStripe,
   siTypescript,
+  siXero,
   type SimpleIcon,
 } from "simple-icons";
 import type { skills } from "../data/skills";
@@ -21,21 +22,21 @@ type SkillItem = (typeof skills)[number]["items"][number];
 // Every skill needs an entry here: a brand mark where one exists, a plain icon otherwise.
 const icons: Record<SkillItem, SimpleIcon | LucideIcon> = {
   "Angular & RxJS": siAngular,
-  "React & Next.js": siReact,
+  "React & Ionic": siReact,
   TypeScript: siTypescript,
-  "HTML · CSS · SCSS": siHtml5,
+  "SCSS & Tailwind CSS": siSass,
   "Node.js & NestJS": siNodedotjs,
   Firebase: siFirebase,
   "PostgreSQL & MongoDB": siPostgresql,
-  "REST APIs": Webhook,
+  "REST APIs & WebSockets": Webhook,
   Stripe: siStripe,
-  HubSpot: siHubspot,
-  "Google APIs": siGoogle,
+  "PayPal & Braintree": siPaypal,
+  "Xero & QuickBooks": siXero,
   "Third-party services": Blocks,
   "Performance & architecture": Gauge,
-  "Jest & Playwright": siJest,
+  Jest: siJest,
   "CI/CD & GitHub Actions": siGithubactions,
-  "Deployment & optimization": Rocket,
+  "Docker & Firebase Hosting": siDocker,
 };
 
 export function SkillIcon({ item }: { item: SkillItem }) {

@@ -64,20 +64,23 @@ describe("Portfolio visitor journeys", () => {
     expect(footer).not.toHaveTextContent(/Igor Borisenko|Crafted/);
   });
 
-  it("titles the five Projects by outcome and never names a product", () => {
+  it("titles the eight Projects by outcome and never names a product", () => {
     render(<App />);
     const headlines = [
       weddingPlatform,
+      "A nutrition and training MVP launched in six months and grown to 10K+ users",
+      "Invoice automation that cut restaurant food costs by up to 5%",
       "A construction-supplies marketplace launched on a shared component library",
-      "A mobile-first social app with navigation that earned a 4.5-star rating",
-      "A legacy plant-discovery app modernised and made 40% faster",
-      "Clearer digital experiences for a home-care service",
+      "Booking and session modules for a cross-platform app rated 4.5 stars",
+      "A real-time team workspace delivered for web, desktop and mobile",
+      "A legacy plant-discovery app migrated to modern Angular",
+      "Smoother registration and booking for a home-care service",
     ];
     const projects = within(document.getElementById("projects")!);
     expect(
       projects
         .getAllByRole("heading", { level: 3 })
-        .slice(0, 5)
+        .slice(0, 8)
         .map((heading) => heading.textContent),
     ).toEqual(headlines);
     for (const headline of headlines)
@@ -85,7 +88,7 @@ describe("Portfolio visitor journeys", () => {
         projects.getByRole("button", { name: `Read case study: ${headline}` }),
       ).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
-      /hochzeit|parametric|pyjam|heldyn|wild\s?food/i,
+      /hochzeit|parametric|pyjam|heldyn|wild\s?food|hit\s?my\s?macros|my\s?diet\s?meal\s?plan|food\s?razor|go\s?pingu/i,
     );
   });
 
@@ -98,8 +101,12 @@ describe("Portfolio visitor journeys", () => {
         .map((heading) => heading.textContent),
     ).toEqual([
       "Wedding-planning platform",
+      "Home-care booking platform",
+      "Nutrition and training platform",
       "Construction-supplies marketplace",
-      "IDEA Advertising Agency",
+      "Cross-platform social app",
+      "Team project-management app",
+      "Restaurant cost-management platform",
       "Plant catalogue application",
     ]);
     expect(
@@ -118,7 +125,7 @@ describe("Portfolio visitor journeys", () => {
     expect(
       within(dialog).getByText("Solution & architecture"),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText("4.0s → 1.5s")).toBeInTheDocument();
+    expect(within(dialog).getByText("15,000+")).toBeInTheDocument();
     expect(within(dialog).queryAllByRole("link")).toEqual([]);
     expect(document.body.style.overflow).toBe("hidden");
     await user.click(
@@ -143,17 +150,18 @@ describe("Portfolio visitor journeys", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("keeps an honest short note for the Project without confirmed detail", async () => {
+  it("opens the short contract Project's case study", async () => {
     const user = userEvent.setup();
     render(<App />);
-    const headline = "Clearer digital experiences for a home-care service";
+    const headline =
+      "Smoother registration and booking for a home-care service";
     await user.click(
       screen.getByRole("button", { name: `Read case study: ${headline}` }),
     );
     expect(
       within(screen.getByRole("dialog", { name: headline })).getByRole(
         "heading",
-        { name: "Project context" },
+        { name: "The work" },
       ),
     ).toBeInTheDocument();
   });
@@ -185,7 +193,7 @@ describe("Portfolio visitor journeys", () => {
     const contact = within(document.getElementById("contact")!);
     expect(contact.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
       "href",
-      "https://www.linkedin.com/in/igor-borisenko-71bb50367",
+      "https://www.linkedin.com/in/igor-borisenko-dev/",
     );
     expect(contact.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
       "href",

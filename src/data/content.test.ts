@@ -6,7 +6,7 @@ import { projects } from "./projects";
 // Product names stay in the résumé only. Add a new product's name here when
 // its Project is added, so it can never slip into site text.
 const productNames =
-  /hochzeit|parametric|pyjam|heldyn|wild[\s-]?food|хохцайт|параметрик|пайджем|хелдин/i;
+  /hochzeit|parametric|pyjam|heldyn|wild[\s-]?food|hit\s?my\s?macros|my\s?diet\s?meal\s?plan|food\s?razor|go\s?pingu|хохцайт|параметрик|пайджем|хелдин|фудрейзор|гопингу/i;
 
 const dictionary = ru as Record<string, string>;
 

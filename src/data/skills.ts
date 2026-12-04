@@ -3,9 +3,9 @@ export const skills = [
     title: "Frontend",
     items: [
       "Angular & RxJS",
-      "React & Next.js",
+      "React & Ionic",
       "TypeScript",
-      "HTML · CSS · SCSS",
+      "SCSS & Tailwind CSS",
     ],
   },
   {
@@ -14,20 +14,25 @@ export const skills = [
       "Node.js & NestJS",
       "Firebase",
       "PostgreSQL & MongoDB",
-      "REST APIs",
+      "REST APIs & WebSockets",
     ],
   },
   {
     title: "Integrations",
-    items: ["Stripe", "HubSpot", "Google APIs", "Third-party services"],
+    items: [
+      "Stripe",
+      "PayPal & Braintree",
+      "Xero & QuickBooks",
+      "Third-party services",
+    ],
   },
   {
     title: "Engineering",
     items: [
       "Performance & architecture",
-      "Jest & Playwright",
+      "Jest",
       "CI/CD & GitHub Actions",
-      "Deployment & optimization",
+      "Docker & Firebase Hosting",
     ],
   },
 ] as const;
